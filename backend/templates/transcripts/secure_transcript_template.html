@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Academic Transcript - {{ transcript.transcript_number }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: white;
+        }
+        
+        /* Guilloche Security Pattern Background */
+        .guilloche-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-radial-gradient(
+                    circle at 0 0,
+                    transparent 0,
+                    transparent 2px,
+                    rgba(26, 54, 93, 0.015) 3px,
+                    rgba(26, 54, 93, 0.015) 4px
+                ),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(26, 54, 93, 0.01) 0px,
+                    rgba(26, 54, 93, 0.01) 1px,
+                    transparent 1px,
+                    transparent 11px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(26, 54, 93, 0.008) 0px,
+                    rgba(26, 54, 93, 0.008) 2px,
+                    transparent 2px,
+                    transparent 13px
+                );
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Main Document Container */
+        .document-container {
+            position: relative;
+            z-index: 1;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px double #1a365d;
+        }
+        
+        /* Security Border Pattern */
+        .security-border {
+            position: relative;
+            padding: 8px;
+            border: 1px solid rgba(26, 54, 93, 0.3);
+        }
+        
+        .security-border::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            border: 1px dashed rgba(26, 54, 93, 0.2);
+            pointer-events: none;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 20px 0 15px;
+            border-bottom: 3px solid #1a365d;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .logo-section {
+            margin-bottom: 15px;
+        }
+        
+        .university-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18pt;
+            border: 3px solid #c9a227;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .university-name {
+            font-size: 26pt;
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 15px 0 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        .university-address {
+            font-size: 9pt;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .microtext-border {
+            font-size: 5pt;
+            color: rgba(26, 54, 93, 0.6);
+            letter-spacing: 1px;
+            margin-top: 8px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        /* Document Title */
+        .document-title {
+            text-align: center;
+            margin: 30px 0 25px;
+        }
+        
+        .document-title h1 {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            border-bottom: 2px solid #c9a227;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        
+        /* Student Information */
+        .student-info {
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            border-left: 5px solid #1a365d;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .info-grid {
+            display: table;
+            width: 100%;
+        }
+        
+        .info-row {
+            display: table-row;
+        }
+        
+        .info-label {
+            display: table-cell;
+            font-weight: bold;
+            color: #1a365d;
+            width: 160px;
+            padding: 6px 0;
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-value {
+            display: table-cell;
+            padding: 6px 0;
+            font-size: 11pt;
+            color: #333;
+            border-bottom: 1px dotted rgba(26, 54, 93, 0.2);
+        }
+        
+        /* Academic Records Table */
+        .academic-records {
+            margin: 25px 0;
+        }
+        
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #c9a227;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+        }
+        
+        thead {
+            display: table-header-group;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 9pt;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #c9a227;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(26, 54, 93, 0.15);
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(237, 242, 247, 0.5);
+        }
+        
+        tr:hover {
+            background-color: rgba(201, 162, 39, 0.1);
+        }
+        
+        .course-code {
+            font-weight: bold;
+            color: #1a365d;
+        }
+        
+        .grade-highlight {
+            font-weight: bold;
+            color: #1a365d;
+        }
+        
+        /* Summary Section */
+        .summary-section {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0;
+        }
+        
+        .summary-grid {
+            display: table;
+            width: 100%;
+        }
+        
+        .summary-row {
+            display: table-row;
+        }
+        
+        .summary-label {
+            display: table-cell;
+            font-weight: bold;
+            width: 150px;
+            padding: 5px 0;
+            text-transform: uppercase;
+            font-size: 10pt;
+            letter-spacing: 0.5px;
+        }
+        
+        .summary-value {
+            display: table-cell;
+            padding: 5px 0;
+            font-size: 12pt;
+            font-weight: bold;
+        }
+        
+        /* QR Code Section */
+        .verification-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border: 2px dashed rgba(26, 54, 93, 0.2);
+        }
+        
+        .qr-code-container {
+            flex: 0 0 120px;
+            text-align: center;
+        }
+        
+        .qr-code-container svg {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .verification-text {
+            flex: 1;
+            padding-left: 20px;
+        }
+        
+        .verification-text h3 {
+            font-size: 12pt;
+            color: #1a365d;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .verification-text p {
+            font-size: 9pt;
+            color: #666;
+            margin: 4px 0;
+        }
+        
+        .document-hash {
+            font-family: 'Courier New', monospace;
+            font-size: 8pt;
+            color: #999;
+            word-break: break-all;
+        }
+        
+        /* Signature Section */
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(26, 54, 93, 0.2);
+        }
+        
+        .signature-block {
+            text-align: center;
+            width: 200px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #1a365d;
+            padding-top: 8px;
+            margin-top: 50px;
+            font-weight: bold;
+            font-size: 10pt;
+            color: #1a365d;
+        }
+        
+        .signature-title {
+            font-size: 8pt;
+            color: #666;
+            margin-top: 3px;
+            font-style: italic;
+        }
+        
+        .digital-signature-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 8px 15px;
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            border-radius: 3px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(26, 54, 93, 0.2);
+            text-align: center;
+        }
+        
+        .footer p {
+            font-size: 8pt;
+            color: #666;
+            margin: 3px 0;
+        }
+        
+        .security-notice {
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 72pt;
+            font-weight: bold;
+            color: rgba(26, 54, 93, 0.04);
+            pointer-events: none;
+            z-index: 1000;
+            white-space: nowrap;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+        }
+        
+        /* Anti-copy pattern overlay */
+        .anti-copy-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 1px,
+                rgba(0,0,0,0.005) 1px,
+                rgba(0,0,0,0.005) 2px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        /* Print optimizations */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .guilloche-background,
+            .watermark,
+            .anti-copy-overlay {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        /* University Logo */
+        .university-logo {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .university-logo img {
+            max-height: 80px;
+            max-width: 200px;
+        }
+        
+        .university-logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+        
+        /* Logo variants */
+        .logo-dark {
+            display: block;
+        }
+        
+        .logo-light {
+            display: none;
+        }
+        
+        .logo-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.03;
+        }
+        
+        .logo-watermark img {
+            max-width: 300px;
+            max-height: 300px;
+        }
+    </style>
+    {{ security_css|safe }}
+</head>
+<body>
+    <!-- Security Backgrounds -->
+    <div class="guilloche-background"></div>
+    <div class="watermark-layer">
+        <div class="microtext-horizontal">{{ university_name|default:"BMI UNIVERSITY" }} OFFICIAL DOCUMENT VERIFIED SECURE AUTHENTIC ORIGINAL</div>
+        <div class="microtext-vertical">{{ university_name|default:"BMI UNIVERSITY" }} OFFICIAL DOCUMENT VERIFIED SECURE</div>
+        <div class="watermark">{{ watermark_text|default:"OFFICIAL" }}</div>
+        
+        <!-- Logo watermark -->
+        {% if logo_light_url %}
+        <div class="logo-watermark">
+            <img src="{{ logo_light_url }}" />
+        </div>
+        {% endif %}
+    </div>
+    <div class="anti-copy-overlay"></div>
+    
+    <div class="document-container">
+        <div class="security-border">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo-section">
+                    <div class="university-logo">
+                        {% if logo_dark_url %}
+                        <img src="{{ logo_dark_url }}" class="logo-dark" />
+                        {% endif %}
+                        {% if logo_light_url %}
+                        <img src="{{ logo_light_url }}" class="logo-light" />
+                        {% endif %}
+                        {% if university_name %}
+                        <div class="university-logo-text">{{ university_name }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="university-name">{{ university_name }}</div>
+                <div class="university-address">{{ university_address }}</div>
+                <div class="microtext-border">
+                    OFFICIAL DOCUMENT {{ transcript.transcript_number }} VERIFIED {{ generated_at|date:"Y" }} {{ microtext|safe }}
+                </div>
+            </header>
+            
+            <!-- Document Title -->
+            <div class="document-title">
+                <h1>Official Academic Transcript</h1>
+            </div>
+            
+            <!-- Student Information -->
+            <div class="student-info">
+                <div class="info-grid">
+                    <div class="info-row">
+                        <div class="info-label">Student Name:</div>
+                        <div class="info-value">{{ user.get_full_name }}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Student ID:</div>
+                        <div class="info-value">{{ student.student_id }}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Program:</div>
+                        <div class="info-value">{{ student.program|default:"Not Specified" }}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Department:</div>
+                        <div class="info-value">{{ student.department|default:"Not Specified" }}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Transcript #:</div>
+                        <div class="info-value">{{ transcript.transcript_number }}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Academic Year:</div>
+                        <div class="info-value">{{ transcript.academic_year }}</div>
+                    </div>
+                    {% if transcript.semester %}
+                    <div class="info-row">
+                        <div class="info-label">Semester:</div>
+                        <div class="info-value">{{ transcript.semester }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Academic Records -->
+            <div class="academic-records">
+                <h2 class="section-title">Academic Records</h2>
+                {% if enrollments %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Course Code</th>
+                            <th style="width: 45%;">Course Name</th>
+                            <th style="width: 10%;">Credits</th>
+                            <th style="width: 15%;">Grade</th>
+                            <th style="width: 15%;">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enrollment in enrollments %}
+                        <tr>
+                            <td class="course-code">{{ enrollment.course.code }}</td>
+                            <td>{{ enrollment.course.name }}</td>
+                            <td>{{ enrollment.course.credits }}</td>
+                            <td class="grade-highlight">{{ enrollment.grade|default:"-" }}</td>
+                            <td>{{ enrollment.grade_points|default:"-" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="text-align: center; color: #666; font-style: italic; padding: 20px;">
+                    No course records available for this transcript period.
+                </p>
+                {% endif %}
+            </div>
+            
+            <!-- Academic Summary -->
+            <div class="summary-section">
+                <div class="summary-grid">
+                    <div class="summary-row">
+                        <div class="summary-label">Cumulative GPA:</div>
+                        <div class="summary-value">{{ transcript.cgpa|default:"N/A" }}</div>
+                    </div>
+                    <div class="summary-row">
+                        <div class="summary-label">Total Credits:</div>
+                        <div class="summary-value">{{ transcript.total_credits }}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verification Section -->
+            <div class="verification-section">
+                <div class="qr-code-container">
+                    {{ qr_code_svg|safe }}
+                </div>
+                <div class="verification-text">
+                    <h3>Document Verification</h3>
+                    <p>Scan this QR code with your smartphone to verify the authenticity of this document.</p>
+                    <p>Or visit: <strong>{{ verification_url }}</strong></p>
+                    <p class="document-hash">Document Hash: {{ document_hash|slice:":32" }}...</p>
+                </div>
+            </div>
+            
+            <!-- Signatures -->
+            <div class="signature-section">
+                <div class="signature-block">
+                    <div class="signature-line">Registrar</div>
+                    <div class="signature-title">Office of the Registrar</div>
+                    <div class="digital-signature-badge">Digitally Signed</div>
+                </div>
+                <div class="signature-block">
+                    <div class="signature-line">{{ generated_at|date:"F d, Y" }}</div>
+                    <div class="signature-title">Date of Issue</div>
+                </div>
+                <div class="signature-block">
+                    <div class="signature-line">Official Seal</div>
+                    <div class="signature-title">{{ university_name }}</div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <footer class="footer">
+                <p class="security-notice">This is an official academic document issued by {{ university_name }}</p>
+                <p>Any alteration, reproduction, or modification of this document invalidates it completely.</p>
+                <p>Document Status: <strong>{{ transcript.get_status_display }}</strong> | 
+                   Generated: {{ generated_at|date:"F d, Y H:i T" }} | 
+                   UUID: {{ transcript.document_uuid|slice:":8" }}</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

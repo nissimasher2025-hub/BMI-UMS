@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student ID Card - {{ university_name }}</title>
+    <style>
+        @page {
+            size: 85.6mm 54mm;  /* Standard ID-1 (credit card) size */
+            margin: 0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: white;
+            width: 85.6mm;
+            height: 54mm;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Security background pattern */
+        .security-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(26, 54, 93, 0.03) 0px,
+                    rgba(26, 54, 93, 0.03) 2px,
+                    transparent 2px,
+                    transparent 8px
+                ),
+                linear-gradient(135deg, #f8fafc 0%, #edf2f7 50%, #f8fafc 100%);
+            z-index: 0;
+        }
+        
+        /* Microtext border */
+        .microtext-border {
+            position: absolute;
+            top: 2mm;
+            left: 2mm;
+            right: 2mm;
+            bottom: 2mm;
+            border: 0.5px solid rgba(26, 54, 93, 0.2);
+            z-index: 1;
+        }
+        
+        .microtext {
+            font-size: 4pt;
+            color: rgba(26, 54, 93, 0.4);
+            letter-spacing: 1px;
+            text-align: center;
+            position: absolute;
+            width: 100%;
+        }
+        
+        .microtext.top {
+            top: 0;
+        }
+        
+        .microtext.bottom {
+            bottom: 0;
+        }
+        
+        /* Header */
+        .header {
+            position: absolute;
+            top: 3mm;
+            left: 3mm;
+            right: 3mm;
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+            z-index: 10;
+        }
+        
+        .logo {
+            width: 10mm;
+            height: 10mm;
+            object-fit: contain;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .university-name {
+            font-size: 7pt;
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-type {
+            font-size: 5pt;
+            color: #4a5568;
+            text-transform: uppercase;
+        }
+        
+        /* Photo area */
+        .photo-section {
+            position: absolute;
+            top: 16mm;
+            left: 3mm;
+            width: 18mm;
+            height: 22mm;
+            border: 1px solid #cbd5e0;
+            background: #f7fafc;
+            z-index: 10;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6pt;
+            color: #718096;
+            text-align: center;
+        }
+        
+        /* Student info */
+        .student-info {
+            position: absolute;
+            top: 16mm;
+            left: 24mm;
+            right: 3mm;
+            z-index: 10;
+        }
+        
+        .info-row {
+            margin-bottom: 1.5mm;
+        }
+        
+        .info-label {
+            font-size: 4pt;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-value {
+            font-size: 6pt;
+            color: #1a365d;
+            font-weight: 600;
+        }
+        
+        .student-name {
+            font-size: 7pt;
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            margin-bottom: 2mm;
+        }
+        
+        /* Secure ID */
+        .secure-id {
+            position: absolute;
+            bottom: 14mm;
+            left: 24mm;
+            right: 3mm;
+            z-index: 10;
+        }
+        
+        .id-label {
+            font-size: 4pt;
+            color: #718096;
+            text-transform: uppercase;
+        }
+        
+        .id-number {
+            font-family: 'Courier New', monospace;
+            font-size: 7pt;
+            font-weight: bold;
+            color: #c9a227;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 3mm;
+            left: 3mm;
+            right: 3mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 10;
+        }
+        
+        .validity {
+            font-size: 4pt;
+            color: #718096;
+        }
+        
+        .validity-dates {
+            font-size: 5pt;
+            color: #1a365d;
+            font-weight: 600;
+        }
+        
+        .signature-area {
+            text-align: right;
+        }
+        
+        .signature-line {
+            width: 20mm;
+            border-bottom: 0.5px solid #1a365d;
+            margin-bottom: 1mm;
+        }
+        
+        .signature-label {
+            font-size: 4pt;
+            color: #718096;
+        }
+        
+        /* QR Code */
+        .qr-section {
+            position: absolute;
+            right: 3mm;
+            bottom: 14mm;
+            width: 12mm;
+            height: 12mm;
+            z-index: 10;
+        }
+        
+        .qr-code {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* UV Reactive elements (visible in print with UV light) */
+        .uv-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20pt;
+            color: rgba(201, 162, 39, 0.03);
+            font-weight: bold;
+            z-index: 5;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Hologram simulation */
+        .hologram-zone {
+            position: absolute;
+            right: 2mm;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3mm;
+            height: 30mm;
+            background: linear-gradient(
+                180deg,
+                transparent 0%,
+                rgba(201, 162, 39, 0.3) 25%,
+                rgba(26, 54, 93, 0.3) 50%,
+                rgba(201, 162, 39, 0.3) 75%,
+                transparent 100%
+            );
+            z-index: 8;
+        }
+    </style>
+</head>
+<body>
+    <div class="security-bg"></div>
+    
+    <div class="microtext-border">
+        <div class="microtext top">
+            {{ university_name|upper }} OFFICIAL STUDENT ID - VALID ONLY WITH PHOTO
+        </div>
+        <div class="microtext bottom">
+            {% for i in "x"|rjust:20 %}{{ university_name|upper }} - OFFICIAL DOCUMENT - {% endfor %}
+        </div>
+    </div>
+    
+    <div class="uv-watermark">{{ university_name|upper }}</div>
+    <div class="hologram-zone"></div>
+    
+    <div class="header">
+        {% if logo_dark_url %}
+        <img src="{{ logo_dark_url }}" alt="Logo" class="logo">
+        {% endif %}
+        <div class="header-text">
+            <div class="university-name">{{ university_name|default:"BMI University" }}</div>
+            <div class="card-type">Official Student ID</div>
+        </div>
+    </div>
+    
+    <div class="photo-section">
+        <div class="photo-placeholder">
+            Photo<br>ID
+        </div>
+    </div>
+    
+    <div class="student-info">
+        <div class="student-name">{{ user.last_name }}, {{ user.first_name }}</div>
+        <div class="info-row">
+            <div class="info-label">Program</div>
+            <div class="info-value">{{ student.program|default:"N/A"|truncatechars:20 }}</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Department</div>
+            <div class="info-value">{{ student.department|default:"N/A"|truncatechars:20 }}</div>
+        </div>
+    </div>
+    
+    <div class="secure-id">
+        <div class="id-label">Secure Student ID</div>
+        <div class="id-number">{{ student.secure_student_id|default:student.student_id }}</div>
+    </div>
+    
+    {% if qr_code_svg %}
+    <div class="qr-section">
+        {{ qr_code_svg|safe }}
+    </div>
+    {% endif %}
+    
+    <div class="footer">
+        <div class="validity">
+            <div>Valid:</div>
+            <div class="validity-dates">{{ issue_date }} - {{ expiry_date }}</div>
+        </div>
+        <div class="signature-area">
+            <div class="signature-line"></div>
+            <div class="signature-label">Registrar</div>
+        </div>
+    </div>
+</body>
+</html>

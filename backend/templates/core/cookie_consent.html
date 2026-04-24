@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent - {{ university_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .intro p {
+            margin-bottom: 10px;
+        }
+        
+        .intro a {
+            color: #1a365d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .intro a:hover {
+            text-decoration: underline;
+        }
+        
+        .cookie-category {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        
+        .cookie-category:hover {
+            border-color: #c9a227;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #f7fafc;
+            cursor: pointer;
+        }
+        
+        .category-info h3 {
+            color: #1a365d;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .category-info p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #48bb78;
+        }
+        
+        input:disabled + .toggle-slider {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        .category-details {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .cookie-table th,
+        .cookie-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+        
+        .cookie-table th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #1a365d;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-required {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .badge-optional {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .status-message {
+            background: #c6f6d5;
+            border: 1px solid #9ae6b4;
+            color: #22543d;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status-message.pending {
+            background: #fef5e7;
+            border-color: #f6ad55;
+            color: #c05621;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #38a169 0%, #48bb78 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .footer {
+            background: #f7fafc;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .back-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍪 Cookie Consent</h1>
+            <p class="subtitle">Manage your cookie preferences at {{ university_name }}</p>
+        </div>
+        
+        <div class="content">
+            {% if consent.has_consented %}
+            <div class="status-message">
+                ✅ <strong>Consent Saved!</strong> Your cookie preferences were saved on {{ consent.timestamp }}.
+            </div>
+            {% else %}
+            <div class="status-message pending">
+                ⚠️ <strong>Consent Required</strong> - Please review and set your cookie preferences below.
+            </div>
+            {% endif %}
+            
+            <div class="intro">
+                <p>
+                    We use cookies to enhance your experience on our website. Cookies are small text files 
+                    stored on your device that help us provide and improve our services.
+                </p>
+                <p>
+                    <a href="/privacy-policy/">Learn more about how we use cookies</a> in our Privacy Policy.
+                </p>
+            </div>
+            
+            <form id="cookieForm" method="post" action="/api/privacy/cookies/">
+                {% csrf_token %}
+                
+                <!-- Essential Cookies -->
+                <div class="cookie-category">
+                    <div class="category-header" onclick="toggleDetails(this)">
+                        <div class="category-info">
+                            <h3><span class="icon">🔒</span>Essential Cookies</h3>
+                            <p>Required for the website to function properly</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked disabled name="essential" value="true">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="category-details" style="display: block;">
+                        <p>These cookies are necessary for the website to function and cannot be switched off. They include:</p>
+                        <table class="cookie-table">
+                            <thead>
+                                <tr>
+                                    <th>Cookie Name</th>
+                                    <th>Purpose</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>sessionid</td>
+                                    <td>Maintains your login session</td>
+                                    <td>Session</td>
+                                </tr>
+                                <tr>
+                                    <td>csrftoken</td>
+                                    <td>Security - prevents cross-site attacks</td>
+                                    <td>1 year</td>
+                                </tr>
+                                <tr>
+                                    <td>cookie_consent</td>
+                                    <td>Stores your cookie preferences</td>
+                                    <td>1 year</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <span class="badge badge-required">Always Active</span>
+                    </div>
+                </div>
+                
+                <!-- Functional Cookies -->
+                <div class="cookie-category">
+                    <div class="category-header" onclick="toggleDetails(this)">
+                        <div class="category-info">
+                            <h3><span class="icon">⚙️</span>Functional Cookies</h3>
+                            <p>Remember your preferences and settings</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" name="functional" value="true" {% if consent.functional %}checked{% endif %}>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="category-details" style="display: none;">
+                        <p>These cookies enable enhanced functionality and personalization:</p>
+                        <table class="cookie-table">
+                            <thead>
+                                <tr>
+                                    <th>Cookie Name</th>
+                                    <th>Purpose</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>language</td>
+                                    <td>Remember your language preference</td>
+                                    <td>1 year</td>
+                                </tr>
+                                <tr>
+                                    <td>theme</td>
+                                    <td>Dark/light mode preference</td>
+                                    <td>1 year</td>
+                                </tr>
+                                <tr>
+                                    <td>last_viewed</td>
+                                    <td>Recently accessed documents</td>
+                                    <td>30 days</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <span class="badge badge-optional">Optional</span>
+                    </div>
+                </div>
+                
+                <!-- Analytics Cookies -->
+                <div class="cookie-category">
+                    <div class="category-header" onclick="toggleDetails(this)">
+                        <div class="category-info">
+                            <h3><span class="icon">📊</span>Analytics Cookies</h3>
+                            <p>Help us improve our website</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" name="analytics" value="true" {% if consent.analytics %}checked{% endif %}>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="category-details" style="display: none;">
+                        <p>These cookies help us understand how visitors interact with our website:</p>
+                        <table class="cookie-table">
+                            <thead>
+                                <tr>
+                                    <th>Cookie Name</th>
+                                    <th>Purpose</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>_ga</td>
+                                    <td>Google Analytics - distinguish users</td>
+                                    <td>2 years</td>
+                                </tr>
+                                <tr>
+                                    <td>_gid</td>
+                                    <td>Google Analytics - distinguish users</td>
+                                    <td>24 hours</td>
+                                </tr>
+                                <tr>
+                                    <td>_gat</td>
+                                    <td>Google Analytics - throttle request rate</td>
+                                    <td>1 minute</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <span class="badge badge-optional">Optional</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-success">✓ Save Preferences</button>
+                    <button type="button" class="btn btn-secondary" onclick="acceptAll()">Accept All Cookies</button>
+                    <button type="button" class="btn btn-secondary" onclick="essentialOnly()">Essential Only</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 {{ university_name }}. Your privacy is important to us.</p>
+            <p>Questions? Contact our <a href="mailto:{{ dpo_email }}">Data Protection Officer</a></p>
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+    
+    <script>
+        function toggleDetails(header) {
+            const details = header.nextElementSibling;
+            details.style.display = details.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        function acceptAll() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                if (!cb.disabled) cb.checked = true;
+            });
+            document.getElementById('cookieForm').submit();
+        }
+        
+        function essentialOnly() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                if (!cb.disabled) cb.checked = false;
+            });
+            document.getElementById('cookieForm').submit();
+        }
+    </script>
+</body>
+</html>

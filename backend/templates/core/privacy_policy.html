@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - {{ university_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .dpo-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-left: 4px solid #c9a227;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        .dpo-card h3 {
+            color: #1a365d;
+            margin-bottom: 10px;
+        }
+        
+        .dpo-card p {
+            margin: 5px 0;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #1a365d;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c9a227;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight-box {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .highlight-box h3 {
+            color: #22543d;
+            margin-bottom: 10px;
+        }
+        
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .cookie-table th,
+        .cookie-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .cookie-table th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #1a365d;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .badge-required {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .badge-optional {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .footer {
+            background: #f7fafc;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .back-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .back-link {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">{{ university_name }} - Last Updated: April 24, 2026</p>
+        </div>
+        
+        <div class="content">
+            <div class="dpo-card">
+                <h3>📧 Data Protection Officer</h3>
+                <p><strong>Email:</strong> {{ dpo_email }}</p>
+                <p><strong>Address:</strong> {{ university_name }}, Data Protection Office, Main Campus</p>
+                <p><strong>Response Time:</strong> Within 72 hours for data subject requests</p>
+            </div>
+            
+            <div class="section">
+                <h2>1. Introduction</h2>
+                <p>
+                    {{ university_name }} is committed to protecting your privacy and handling your personal 
+                    data responsibly. This Privacy Policy explains how we collect, use, store, and protect 
+                    your personal information in compliance with GDPR, FERPA, and applicable local data protection laws.
+                </p>
+                <p>
+                    By using our University Management System, you consent to the practices described in this policy. 
+                    We encourage you to read this policy carefully to understand our data handling practices.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>2. Data We Collect</h2>
+                <p>We collect the following categories of personal data:</p>
+                <ul>
+                    <li><strong>Identity Data:</strong> Name, student ID, date of birth, government ID numbers</li>
+                    <li><strong>Contact Data:</strong> Email address, phone number, physical address</li>
+                    <li><strong>Academic Data:</strong> Enrollment records, course grades, transcripts, certificates</li>
+                    <li><strong>Technical Data:</strong> IP address, browser type, login times, device information</li>
+                    <li><strong>Usage Data:</strong> System access logs, document downloads, verification attempts</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>3. How We Use Your Data</h2>
+                <p>Your personal data is used for the following purposes:</p>
+                <ul>
+                    <li>Maintaining accurate academic records and transcripts</li>
+                    <li>Generating official certificates and academic documents</li>
+                    <li>Verifying academic credentials through QR codes and digital signatures</li>
+                    <li>System security, fraud prevention, and academic integrity protection</li>
+                    <li>Communication regarding academic matters and university updates</li>
+                    <li>Compliance with legal and regulatory requirements (FERPA, accreditation)</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>4. Data Retention</h2>
+                <p>We retain your personal data only as long as necessary for the purposes outlined above:</p>
+                
+                <table class="cookie-table">
+                    <thead>
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Retention Period</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Academic Records</td>
+                            <td>Permanent</td>
+                            <td>Legal requirement</td>
+                        </tr>
+                        <tr>
+                            <td>Transcripts & Certificates</td>
+                            <td>Permanent</td>
+                            <td>Credential verification</td>
+                        </tr>
+                        <tr>
+                            <td>Audit Logs</td>
+                            <td>7 years</td>
+                            <td>Regulatory compliance</td>
+                        </tr>
+                        <tr>
+                            <td>Login Records</td>
+                            <td>1 year</td>
+                            <td>Security monitoring</td>
+                        </tr>
+                        <tr>
+                            <td>Session Data</td>
+                            <td>30 days</td>
+                            <td>Operational needs</td>
+                        </tr>
+                        <tr>
+                            <td>Deleted Account Data</td>
+                            <td>30 days + anonymized</td>
+                            <td>Grace period then purge</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="section">
+                <h2>5. Your Rights</h2>
+                <p>Under applicable data protection laws (GDPR, FERPA), you have the following rights:</p>
+                
+                <div class="highlight-box">
+                    <h3>🔐 Data Subject Rights</h3>
+                    <ul>
+                        <li><strong>Right to Access:</strong> Request a complete copy of your personal data</li>
+                        <li><strong>Right to Rectification:</strong> Correct inaccurate or incomplete data</li>
+                        <li><strong>Right to Erasure:</strong> Request deletion (with limitations for academic records)</li>
+                        <li><strong>Right to Restrict Processing:</strong> Limit how we use your data</li>
+                        <li><strong>Right to Data Portability:</strong> Receive your data in a machine-readable format (JSON)</li>
+                        <li><strong>Right to Object:</strong> Object to certain types of processing</li>
+                        <li><strong>Right to Withdraw Consent:</strong> Change your cookie and marketing preferences</li>
+                    </ul>
+                </div>
+                
+                <p>
+                    To exercise these rights, contact our Data Protection Officer at {{ dpo_email }} 
+                    or use the <a href="/privacy-dashboard/">Privacy Dashboard</a> in your account settings.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>6. Cookies and Tracking</h2>
+                <p>We use cookies to enhance your experience. Here's how we categorize them:</p>
+                
+                <table class="cookie-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Purpose</th>
+                            <th>Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Essential</td>
+                            <td>Session management, authentication, security</td>
+                            <td><span class="badge badge-required">Required</span></td>
+                        </tr>
+                        <tr>
+                            <td>Functional</td>
+                            <td>Language preferences, accessibility settings</td>
+                            <td><span class="badge badge-optional">Optional</span></td>
+                        </tr>
+                        <tr>
+                            <td>Analytics</td>
+                            <td>Usage statistics to improve our services</td>
+                            <td><span class="badge badge-optional">Optional</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p>
+                    Manage your cookie preferences anytime through our 
+                    <a href="/cookie-consent/">Cookie Consent Manager</a>.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>7. Data Security</h2>
+                <p>We implement appropriate technical and organizational measures to protect your data:</p>
+                <ul>
+                    <li>🔐 <strong>Digital Signatures:</strong> All official documents signed with PKI (ECDSA P-256)</li>
+                    <li>📱 <strong>QR Verification:</strong> Tamper-evident QR codes on all documents</li>
+                    <li>🔒 <strong>Encryption:</strong> TLS for data in transit, encrypted storage at rest</li>
+                    <li>🛡️ <strong>Access Controls:</strong> Role-based authentication, audit logging</li>
+                    <li>📊 <strong>Audit Trail:</strong> Complete logging of all data access and modifications</li>
+                    <li>👥 <strong>Staff Training:</strong> Regular data protection and security training</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>8. International Transfers</h2>
+                <p>
+                    If your data is transferred outside your country, we ensure adequate protection through:
+                    EU Standard Contractual Clauses, Adequacy decisions where applicable, and 
+                    Additional security measures for sensitive academic data.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>9. Changes to This Policy</h2>
+                <p>
+                    We may update this Privacy Policy periodically. Significant changes will be communicated 
+                    via email and posted on this page with the updated date. Continued use of our services 
+                    after changes constitutes acceptance of the updated policy.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>10. Contact Us</h2>
+                <p>
+                    For privacy-related questions, to exercise your rights, or to file a complaint:
+                </p>
+                <ul>
+                    <li>Email our Data Protection Officer: <strong>{{ dpo_email }}</strong></li>
+                    <li>Submit a request through the <a href="/privacy-dashboard/">Privacy Dashboard</a></li>
+                    <li>Contact your local data protection authority if unsatisfied with our response</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 {{ university_name }}. All rights reserved.</p>
+            <p>This policy is effective as of April 24, 2026</p>
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

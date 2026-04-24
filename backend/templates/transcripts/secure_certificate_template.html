@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ certificate.title }} - {{ certificate.certificate_number }}</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 20mm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            color: #1a1a1a;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        /* Guilloche Background Pattern */
+        .guilloche-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-radial-gradient(
+                    circle at 0 0,
+                    transparent 0,
+                    transparent 2px,
+                    rgba(26, 54, 93, 0.02) 3px,
+                    rgba(26, 54, 93, 0.02) 4px
+                ),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(26, 54, 93, 0.015) 0px,
+                    rgba(26, 54, 93, 0.015) 1px,
+                    transparent 1px,
+                    transparent 15px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(201, 162, 39, 0.01) 0px,
+                    rgba(201, 162, 39, 0.01) 1px,
+                    transparent 1px,
+                    transparent 20px
+                ),
+                linear-gradient(135deg, #fefefe 0%, #f8fafc 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Ornamental Border */
+        .ornamental-border {
+            position: relative;
+            border: 8px solid transparent;
+            padding: 40px;
+            margin: 15px;
+        }
+        
+        .ornamental-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid #1a365d;
+            pointer-events: none;
+        }
+        
+        .ornamental-border::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px dashed #c9a227;
+            pointer-events: none;
+        }
+        
+        /* Corner Decorations */
+        .corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #c9a227;
+        }
+        
+        .corner-tl { top: 0; left: 0; border-right: none; border-bottom: none; }
+        .corner-tr { top: 0; right: 0; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: 0; left: 0; border-right: none; border-top: none; }
+        .corner-br { bottom: 0; right: 0; border-left: none; border-top: none; }
+        
+        /* Certificate Container */
+        .certificate-container {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        .logo-section {
+            margin-bottom: 20px;
+        }
+        
+        .university-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .university-logo img {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+        
+        /* Logo variants for different backgrounds */
+        .logo-dark-bg {
+            background: transparent;
+        }
+        
+        .logo-light-bg {
+            background: transparent;
+        }
+        
+        .university-name {
+            font-size: 28pt;
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 15px 0 5px;
+        }
+        
+        .university-address {
+            font-size: 10pt;
+            color: #666;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        /* Certificate Title */
+        .certificate-title {
+            font-size: 18pt;
+            color: #c9a227;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin: 30px 0 20px;
+            font-weight: normal;
+        }
+        
+        /* Main Text */
+        .certificate-text {
+            font-size: 16pt;
+            line-height: 2;
+            color: #333;
+            margin: 30px 60px;
+        }
+        
+        .recipient-name {
+            font-size: 32pt;
+            font-weight: bold;
+            color: #1a365d;
+            font-family: 'Brush Script MT', 'Edwardian Script ITC', cursive;
+            margin: 25px 0;
+            text-decoration: underline;
+            text-decoration-color: #c9a227;
+        }
+        
+        .achievement-text {
+            font-size: 14pt;
+            font-style: italic;
+            color: #555;
+            margin: 20px 80px;
+        }
+        
+        /* Certificate Details */
+        .certificate-details {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 30px 0;
+        }
+        
+        .detail-item {
+            text-align: center;
+        }
+        
+        .detail-label {
+            font-size: 9pt;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #1a365d;
+        }
+        
+        /* Signature Section */
+        .signature-section {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+            padding: 0 100px;
+        }
+        
+        .signature-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #1a365d;
+            padding-top: 10px;
+            margin-top: 40px;
+            font-size: 11pt;
+            font-weight: bold;
+            color: #1a365d;
+        }
+        
+        .signature-title {
+            font-size: 9pt;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Seal Placeholder */
+        .seal-placeholder {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            border: 2px solid #c9a227;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8pt;
+            color: #c9a227;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        /* Verification Section */
+        .verification-section {
+            position: absolute;
+            bottom: 60px;
+            left: 80px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+        }
+        
+        .qr-code {
+            width: 70px;
+            height: 70px;
+        }
+        
+        .verification-text {
+            font-size: 7pt;
+            color: #666;
+            max-width: 150px;
+            line-height: 1.4;
+        }
+        
+        .certificate-number {
+            position: absolute;
+            bottom: 60px;
+            right: 80px;
+            text-align: right;
+        }
+        
+        .cert-number-label {
+            font-size: 8pt;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cert-number-value {
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+            font-weight: bold;
+            color: #1a365d;
+            margin-top: 3px;
+        }
+        
+        /* Security Microtext */
+        .microtext-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5pt;
+            color: rgba(26, 54, 93, 0.5);
+            white-space: nowrap;
+            letter-spacing: 2px;
+        }
+        
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 100pt;
+            font-weight: bold;
+            color: rgba(26, 54, 93, 0.03);
+            pointer-events: none;
+            z-index: 1000;
+            white-space: nowrap;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+        }
+        
+        /* Print optimizations */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .guilloche-background,
+            .watermark {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+    {{ security_css|safe }}
+</head>
+<body>
+    <!-- Security Backgrounds -->
+    <div class="guilloche-background"></div>
+    <div class="watermark">{{ university_name }}</div>
+    
+    <div class="certificate-container">
+        <div class="ornamental-border">
+            <!-- Corner Decorations -->
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="logo-section">
+                    <div class="university-logo">
+                        {% if logo_dark_url %}
+                        <img src="{{ logo_dark_url }}" alt="{{ university_name }}" />
+                        {% elif logo_light_url %}
+                        <img src="{{ logo_light_url }}" alt="{{ university_name }}" />
+                        {% else %}
+                        <span style="font-size: 24px; font-weight: bold; color: #1a365d;">{{ university_name|default:"BMI" }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="university-name">{{ university_name }}</div>
+                <div class="university-address">{{ university_address }}</div>
+            </header>
+            
+            <!-- Certificate Title -->
+            <h1 class="certificate-title">Certificate of {{ certificate.get_certificate_type_display }}</h1>
+            
+            <!-- Certificate Text -->
+            <div class="certificate-text">
+                <p>This is to certify that</p>
+                <p class="recipient-name">{{ user.get_full_name }}</p>
+                <p>has successfully completed all requirements for</p>
+                <p class="achievement-text">{{ certificate.title }}</p>
+                {% if certificate.description %}
+                <p style="font-size: 12pt; color: #555; margin-top: 15px;">{{ certificate.description }}</p>
+                {% endif %}
+            </div>
+            
+            <!-- Certificate Details -->
+            <div class="certificate-details">
+                <div class="detail-item">
+                    <div class="detail-label">Issue Date</div>
+                    <div class="detail-value">{{ certificate.issue_date|date:"F d, Y" }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Student ID</div>
+                    <div class="detail-value">{{ student.student_id }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Program</div>
+                    <div class="detail-value">{{ student.program|default:"N/A" }}</div>
+                </div>
+            </div>
+            
+            <!-- Signatures -->
+            <div class="signature-section">
+                <div class="signature-item">
+                    <div class="signature-line">{{ generated_at|date:"F d, Y" }}</div>
+                    <div class="signature-title">Date of Issue</div>
+                </div>
+                <div class="signature-item">
+                    <div class="seal-placeholder">OFFICIAL<br>SEAL</div>
+                </div>
+                <div class="signature-item">
+                    <div class="signature-line">University Registrar</div>
+                    <div class="signature-title">Office of the Registrar</div>
+                </div>
+            </div>
+            
+            <!-- Verification Section -->
+            <div class="verification-section">
+                <div class="qr-code">
+                    {{ qr_code_svg|safe }}
+                </div>
+                <div class="verification-text">
+                    <strong>Verify Authenticity</strong><br>
+                    Scan QR code or visit:<br>
+                    {{ verification_url|slice:":40" }}...
+                </div>
+            </div>
+            
+            <!-- Certificate Number -->
+            <div class="certificate-number">
+                <div class="cert-number-label">Certificate Number</div>
+                <div class="cert-number-value">{{ certificate.certificate_number }}</div>
+            </div>
+            
+            <!-- Security Microtext -->
+            <div class="microtext-footer">
+                {{ microtext|safe }} DOCUMENT ID: {{ certificate.document_uuid|slice:":8" }} {{ university_name|upper }} OFFICIAL DOCUMENT {{ microtext|safe }}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

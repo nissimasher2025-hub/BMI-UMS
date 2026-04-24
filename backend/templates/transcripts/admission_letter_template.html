@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Admission Letter - {{ university_name }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background: white;
+        }
+        
+        /* Letterhead */
+        .letterhead {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px double #1a365d;
+            margin-bottom: 30px;
+        }
+        
+        .logo-section {
+            margin-bottom: 10px;
+        }
+        
+        .university-logo {
+            max-height: 80px;
+            max-width: 200px;
+        }
+        
+        .university-name {
+            font-size: 22pt;
+            font-weight: bold;
+            color: #1a365d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .university-address {
+            font-size: 10pt;
+            color: #4a5568;
+            margin-top: 5px;
+        }
+        
+        .document-title {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #c9a227;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Reference box */
+        .reference-box {
+            background: #f7fafc;
+            border-left: 4px solid #c9a227;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .reference-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .reference-label {
+            font-weight: bold;
+            color: #1a365d;
+        }
+        
+        .reference-value {
+            color: #2d3748;
+        }
+        
+        /* Letter content */
+        .letter-date {
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 11pt;
+        }
+        
+        .salutation {
+            font-size: 12pt;
+            margin-bottom: 15px;
+        }
+        
+        .letter-body {
+            font-size: 11pt;
+            text-align: justify;
+        }
+        
+        .letter-body p {
+            margin-bottom: 12px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+            border: 1px solid #9ae6b4;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .highlight-title {
+            font-weight: bold;
+            color: #22543d;
+            margin-bottom: 10px;
+            font-size: 12pt;
+        }
+        
+        .program-details {
+            background: #f7fafc;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            width: 150px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #1a202c;
+        }
+        
+        /* Important dates */
+        .important-dates {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .important-dates h3 {
+            color: #c53030;
+            margin-bottom: 10px;
+            font-size: 12pt;
+        }
+        
+        .date-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #feb2b2;
+        }
+        
+        .date-label {
+            font-weight: bold;
+        }
+        
+        .date-value {
+            color: #c53030;
+            font-weight: bold;
+        }
+        
+        /* Conditions */
+        .conditions {
+            margin: 20px 0;
+        }
+        
+        .conditions h3 {
+            color: #1a365d;
+            margin-bottom: 10px;
+        }
+        
+        .conditions ul {
+            margin-left: 20px;
+        }
+        
+        .conditions li {
+            margin-bottom: 5px;
+        }
+        
+        /* Signature */
+        .signature-section {
+            margin-top: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .signature-block {
+            margin-top: 30px;
+        }
+        
+        .signature-line {
+            width: 250px;
+            border-bottom: 1px solid #1a202c;
+            margin-bottom: 5px;
+        }
+        
+        .signature-name {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+        
+        .signature-title {
+            font-size: 10pt;
+            color: #4a5568;
+            font-style: italic;
+        }
+        
+        /* Footer */
+        .letter-footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 9pt;
+            color: #718096;
+            text-align: center;
+        }
+        
+        /* Security watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 60pt;
+            color: rgba(26, 54, 93, 0.04);
+            pointer-events: none;
+            z-index: -1;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+        
+        .official-seal {
+            position: absolute;
+            bottom: 30mm;
+            right: 20mm;
+            width: 30mm;
+            height: 30mm;
+            border: 2px solid #c9a227;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 8pt;
+            color: #c9a227;
+            transform: rotate(-15deg);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">{{ university_name|upper }}</div>
+    
+    <div class="letterhead">
+        <div class="logo-section">
+            {% if logo_dark_url %}
+            <img src="{{ logo_dark_url }}" alt="University Logo" class="university-logo">
+            {% endif %}
+        </div>
+        <div class="university-name">{{ university_name|default:"BMI University" }}</div>
+        <div class="university-address">
+            {{ university_address|default:"Main Campus, Education City" }}<br>
+            Official Admission Office
+        </div>
+        <div class="document-title">Official Letter of Admission</div>
+    </div>
+    
+    <div class="reference-box">
+        <div class="reference-row">
+            <span class="reference-label">Reference Number:</span>
+            <span class="reference-value">{{ reference_number }}</span>
+        </div>
+        <div class="reference-row">
+            <span class="reference-label">Admission Number:</span>
+            <span class="reference-value">{{ admission_number }}</span>
+        </div>
+        <div class="reference-row">
+            <span class="reference-label">Date of Issue:</span>
+            <span class="reference-value">{{ admission_date|date:"F d, Y" }}</span>
+        </div>
+    </div>
+    
+    <div class="letter-date">
+        {{ admission_date|date:"F d, Y" }}
+    </div>
+    
+    <div class="salutation">
+        Dear {{ applicant_name }},
+    </div>
+    
+    <div class="letter-body">
+        <p>
+            Congratulations! It is with great pleasure that I write to inform you of your 
+            <strong>official admission</strong> to <strong>{{ university_name }}</strong> for the 
+            <strong>{{ academic_year }}</strong> academic year.
+        </p>
+        
+        <div class="highlight-box">
+            <div class="highlight-title">🎓 Admission Granted</div>
+            <p style="margin: 0;">
+                Based on your excellent academic record and application materials, the Admissions 
+                Committee has approved your application for enrollment in the program detailed below.
+            </p>
+        </div>
+        
+        <div class="program-details">
+            <div class="detail-row">
+                <div class="detail-label">Program:</div>
+                <div class="detail-value">{{ program_name }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Department:</div>
+                <div class="detail-value">{{ department|default:"To be assigned" }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Academic Year:</div>
+                <div class="detail-value">{{ academic_year }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Entry Semester:</div>
+                <div class="detail-value">{{ semester }} {{ academic_year|slice:":4" }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Student Category:</div>
+                <div class="detail-value">Full-time Degree Student</div>
+            </div>
+        </div>
+        
+        <div class="important-dates">
+            <h3>⏰ Important Dates & Deadlines</h3>
+            <div class="date-row">
+                <span class="date-label">Registration Deadline:</span>
+                <span class="date-value">{{ registration_deadline|date:"F d, Y" }}</span>
+            </div>
+            <div class="date-row">
+                <span class="date-label">Orientation Week:</span>
+                <span class="date-value">To be announced</span>
+            </div>
+            <div class="date-row">
+                <span class="date-label">Classes Begin:</span>
+                <span class="date-value">{{ semester }} Semester</span>
+            </div>
+        </div>
+        
+        <p>
+            Please note that this offer of admission is conditional upon your satisfaction of all 
+            university requirements, including submission of official transcripts, payment of required 
+            fees, and completion of registration procedures by the stated deadline.
+        </p>
+        
+        <div class="conditions">
+            <h3>📋 Conditions of Admission</h3>
+            <ul>
+                <li>Payment of non-refundable registration fee by the deadline</li>
+                <li>Submission of original academic credentials for verification</li>
+                <li>Medical fitness certificate from a recognized hospital</li>
+                <li>Valid identification documents (National ID or Passport)</li>
+                <li>Passport-sized photographs (4 copies)</li>
+                <li>Signed acceptance of university rules and regulations</li>
+            </ul>
+        </div>
+        
+        <p>
+            We are delighted to welcome you to our academic community. {{ university_name }} is committed 
+            to providing you with an exceptional education that will prepare you for success in your 
+            chosen field.
+        </p>
+        
+        <p>
+            Should you have any questions regarding your admission or require further assistance, 
+            please do not hesitate to contact the Admissions Office.
+        </p>
+    </div>
+    
+    <div class="signature-section">
+        <p>Yours sincerely,</p>
+        
+        <div class="signature-block">
+            <div class="signature-line"></div>
+            <div class="signature-name">{{ registrar_name|default:"University Registrar" }}</div>
+            <div class="signature-title">Office of the Registrar</div>
+        </div>
+    </div>
+    
+    <div class="official-seal">
+        OFFICIAL<br>ADMISSION<br>SEAL
+    </div>
+    
+    <div class="letter-footer">
+        This is an official document issued by {{ university_name }}.<br>
+        Verification available at: {{ verification_url|default:"https://verify.bmi.edu" }}<br>
+        Document Reference: {{ reference_number }}
+    </div>
+</body>
+</html>

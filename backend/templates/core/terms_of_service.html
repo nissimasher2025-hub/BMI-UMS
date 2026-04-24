@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - {{ university_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #1a365d;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c9a227;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+        }
+        
+        .warning-box {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-left: 4px solid #c53030;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h3 {
+            color: #c53030;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+            border-left: 4px solid #3182ce;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .info-box h3 {
+            color: #2c5282;
+            margin-bottom: 10px;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .feature-item strong {
+            color: #1a365d;
+        }
+        
+        .footer {
+            background: #f7fafc;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .back-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .prohibited-list {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .prohibited-list li {
+            color: #c53030;
+            margin-bottom: 10px;
+        }
+        
+        .prohibited-list li:before {
+            content: "❌ ";
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .back-link {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Terms of Service</h1>
+            <p class="subtitle">{{ university_name }} - Effective April 24, 2026</p>
+        </div>
+        
+        <div class="content">
+            <div class="warning-box">
+                <h3>⚠️ Important Notice</h3>
+                <p>
+                    By accessing or using the {{ university_name }} Management System, you agree to be 
+                    bound by these Terms of Service. These terms govern your use of academic records, 
+                    official documents, and all related services. If you do not agree, you must not 
+                    use the system.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>1. Acceptance of Terms</h2>
+                <p>
+                    These Terms of Service constitute a legally binding agreement between you and 
+                    {{ university_name }}. By logging in, accessing, or using our systems, you acknowledge 
+                    that you have read, understood, and agree to be bound by these terms.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>2. Eligibility and Account Registration</h2>
+                <p>This system is available to:</p>
+                <ul>
+                    <li>Currently enrolled students with valid student ID</li>
+                    <li>Active faculty and staff members</li>
+                    <li>Authorized administrative personnel</li>
+                    <li>Alumni with extended access privileges (limited)</li>
+                </ul>
+                <p>
+                    You must provide accurate and complete information during registration. You are 
+                    responsible for maintaining the confidentiality of your account credentials.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>3. Document Security and Authenticity</h2>
+                <p>
+                    All official documents (transcripts, certificates) generated through this system 
+                    incorporate advanced security features:
+                </p>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <strong>🔐 Digital Signatures</strong><br>
+                        PKI-based ECDSA P-256 signatures for non-repudiation
+                    </div>
+                    <div class="feature-item">
+                        <strong>📱 QR Verification</strong><br>
+                        Scannable QR codes linking to verification portal
+                    </div>
+                    <div class="feature-item">
+                        <strong>🔒 Cryptographic Hash</strong><br>
+                        SHA-256 document fingerprints for integrity
+                    </div>
+                    <div class="feature-item">
+                        <strong>🎨 Visual Security</strong><br>
+                        Guilloche patterns, watermarks, microtext
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h3>🚫 Document Tampering Prohibition</h3>
+                    <p>
+                        Any attempt to forge, alter, remove security features, or create fraudulent 
+                        documents is strictly prohibited and will result in:
+                    </p>
+                    <ul class="prohibited-list">
+                        <li>Immediate account suspension</li>
+                        <li>Academic disciplinary action</li>
+                        <li>Legal prosecution under applicable fraud statutes</li>
+                        <li>Reporting to law enforcement authorities</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>4. Acceptable Use Policy</h2>
+                <p>You agree to use the system in compliance with:</p>
+                <ul>
+                    <li>University policies and academic regulations</li>
+                    <li>Applicable federal, state, and local laws</li>
+                    <li>FERPA (Family Educational Rights and Privacy Act)</li>
+                    <li>Academic integrity and honor code standards</li>
+                </ul>
+                
+                <p><strong>Prohibited Activities:</strong></p>
+                <ul class="prohibited-list">
+                    <li>Unauthorized access to other users' accounts</li>
+                    <li>Sharing login credentials with any third party</li>
+                    <li>Attempting to bypass security measures</li>
+                    <li>Using automated systems (bots, scrapers) without authorization</li>
+                    <li>Uploading malicious software or content</li>
+                    <li>Engaging in activities that disrupt system operations</li>
+                    <li>Using the system for commercial purposes without written consent</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>5. Privacy and Data Protection</h2>
+                <p>
+                    Your use of the system is governed by our <a href="/privacy-policy/">Privacy Policy</a>. 
+                    We collect, process, and protect your personal data in accordance with GDPR, FERPA, 
+                    and applicable data protection laws.
+                </p>
+                <p>
+                    Key privacy commitments:
+                </p>
+                <ul>
+                    <li>Complete audit trail of all data access and modifications</li>
+                    <li>Right to access and export your personal data</li>
+                    <li>Right to request account deletion (with academic record retention)</li>
+                    <li>Transparent data retention policies</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>6. Intellectual Property</h2>
+                <p>
+                    All content, software, documentation, and materials provided through this system 
+                    are the intellectual property of {{ university_name }} or its licensors. This includes:
+                </p>
+                <ul>
+                    <li>System software and underlying code</li>
+                    <li>Document templates and designs</li>
+                    <li>University logos, seals, and official marks</li>
+                    <li>Security patterns and anti-tampering features</li>
+                </ul>
+                <p>
+                    You are granted a limited, non-exclusive, non-transferable license to use the system 
+                    for its intended educational purposes only.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>7. System Availability and Maintenance</h2>
+                <p>
+                    We strive to maintain 99.9% system uptime. However, we reserve the right to:
+                </p>
+                <ul>
+                    <li>Perform scheduled maintenance with advance notice</li>
+                    <li>Implement emergency fixes without prior notice</li>
+                    <li>Limit access during high-load periods</li>
+                    <li>Modify features and functionality over time</li>
+                </ul>
+                <div class="info-box">
+                    <h3>📢 Maintenance Notifications</h3>
+                    <p>
+                        Scheduled maintenance windows will be announced at least 48 hours in advance 
+                        via email and system notifications.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>8. Termination and Account Closure</h2>
+                <p>
+                    We may suspend or terminate your access for:
+                </p>
+                <ul>
+                    <li>Violations of these Terms of Service</li>
+                    <li>Fraudulent activity or academic dishonesty</li>
+                    <li>Security concerns or suspected unauthorized access</li>
+                    <li>Graduation or end of employment (with transition period)</li>
+                </ul>
+                <p>
+                    Upon termination, your access may be converted to view-only for your own records, 
+                    or subject to our data retention policies.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>9. Disclaimer of Warranties</h2>
+                <p>
+                    THE SYSTEM IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR 
+                    IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS 
+                    FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+                </p>
+                <p>
+                    While we implement advanced security measures (digital signatures, QR verification, 
+                    audit logging), we cannot guarantee that the system will be completely secure or 
+                    error-free at all times.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>10. Limitation of Liability</h2>
+                <p>
+                    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, {{ university_name }} SHALL NOT 
+                    BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES 
+                    ARISING OUT OF OR RELATING TO YOUR USE OF THE SYSTEM.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>11. Governing Law and Dispute Resolution</h2>
+                <p>
+                    These Terms shall be governed by and construed in accordance with the laws of the 
+                    jurisdiction where {{ university_name }} is located, without regard to conflict of 
+                    law principles.
+                </p>
+                <p>
+                    Any disputes arising from these Terms shall first be attempted to be resolved through 
+                    informal negotiation. If unsuccessful, disputes shall be resolved through binding 
+                    arbitration or appropriate legal proceedings.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>12. Changes to Terms</h2>
+                <p>
+                    We reserve the right to modify these Terms at any time. Material changes will be 
+                    notified via:
+                </p>
+                <ul>
+                    <li>Email to your registered email address</li>
+                    <li>System notification upon login</li>
+                    <li>Update to the "Effective Date" on this page</li>
+                </ul>
+                <p>
+                    Continued use of the system after changes constitutes acceptance of the modified Terms.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>13. Contact Information</h2>
+                <p>
+                    For questions about these Terms of Service, contact:
+                </p>
+                <ul>
+                    <li><strong>University Registrar:</strong> registrar@bmi.edu</li>
+                    <li><strong>Legal Affairs Office:</strong> legal@bmi.edu</li>
+                    <li><strong>IT Support:</strong> support@bmi.edu</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h3>📄 Related Documents</h3>
+                <p>Please also review our related policies:</p>
+                <ul>
+                    <li><a href="/privacy-policy/">Privacy Policy</a> - How we handle your data</li>
+                    <li><a href="/cookie-consent/">Cookie Policy</a> - Our use of cookies</li>
+                    <li>Academic Integrity Policy - University honor code</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 {{ university_name }}. All rights reserved.</p>
+            <p>These terms are effective as of April 24, 2026</p>
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
