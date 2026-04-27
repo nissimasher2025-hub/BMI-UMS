@@ -44,6 +44,17 @@ class Course(models.Model):
     
     def __str__(self):
         return f"{self.code} - {self.name}"
+    
+    def get_grading_weights(self):
+        """Get default grading weights for this course."""
+        # Default weights - can be overridden by course-specific settings
+        return {
+            'assignments': 0.30,
+            'midterm': 0.20,
+            'final': 0.40,
+            'project': 0.10,
+            'participation': 0.00,
+        }
 
 
 class Exam(models.Model):

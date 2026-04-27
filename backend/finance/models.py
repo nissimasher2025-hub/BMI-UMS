@@ -130,6 +130,21 @@ class Payment(models.Model):
     transaction_id = models.CharField(max_length=100, blank=True, unique=True)
     reference_number = models.CharField(max_length=100, blank=True)
     
+    # Payment Gateway fields
+    GATEWAY_CHOICES = [
+        ('manual', 'Manual'),
+        ('stripe', 'Stripe'),
+        ('paypal', 'PayPal'),
+        ('bank', 'Bank Transfer'),
+    ]
+    gateway = models.CharField(
+        max_length=20,
+        choices=GATEWAY_CHOICES,
+        default='manual'
+    )
+    gateway_payment_intent = models.CharField(max_length=100, blank=True)
+    gateway_response = models.JSONField(default=dict, blank=True)
+    
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     paid_at = models.DateTimeField(null=True, blank=True)
     

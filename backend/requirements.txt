@@ -33,6 +33,14 @@ python-dotenv>=1.0.1
 whitenoise>=6.7.0
 gunicorn>=23.0.0
 
+# Payment Gateway
+stripe>=9.0.0
+
+# Celery for async tasks
+celery>=5.4.0
+celery-redis>=0.0.1
+redis>=5.0.0
+
 # Development
 black>=24.8.0
 flake8>=7.1.0
