@@ -22,6 +22,7 @@ urlpatterns = [
     path('api/library/', include('library.urls')),
     path('api/transcripts/', include('transcripts.urls')),
     path('api/attendance/', include('attendance.urls')),
+    path('api/analytics/', include('analytics.urls')),
     
     # Privacy & Compliance Pages (HTML - accessible without /api/ prefix)
     path('privacy-policy/', PrivacyPolicyHTMLView.as_view(), name='privacy_policy'),
